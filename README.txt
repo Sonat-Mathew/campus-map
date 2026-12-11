@@ -1,12 +1,8 @@
 Run (Command Prompt, inside this folder):  python -m http.server
 Open:  http://localhost:8000                     viewer for normal users
-       http://localhost:8000/editor.html?edit    map editor (keep private, or delete it from the public repo)
-Editor changes autosave in the browser. "Test in viewer" opens your unsaved changes in the real viewer.
-Use Export JSON, then replace data/graph.json to make them permanent.
 
 FILES
 index.html        viewer, including live mode (the only copy of the live code)
-editor.html       map editor
 sw.js             keeps the viewer working offline after the first visit
 fonts/            Manrope font (SIL Open Font License, see OFL.txt)
 data/graph.json   the indoor map
@@ -29,7 +25,8 @@ BLOCK DIRECTION (do this once per block: A, B, C, D)
 1. Start walking a route in that block. Stand in a straight corridor of the route, facing the way the route goes.
 2. Hold the phone upright and still for 2 seconds. Open Sensor tools, tap "Save block direction".
 3. It is saved on that phone at once. The tools panel lists the saved values, for example "C 290".
-   Send them, and they are added to data/graph.json as "up" on that block's floors, so every phone gets them.
+   Built-in values in data/graph.json: A 40, B 40, C 220, D 40. A save overrides them on that phone only;
+   "Clear saved directions" removes the saves.
    "up" = the compass heading you face when looking toward the top of the floor image.
 
 INDOOR / OUTDOOR
