@@ -287,7 +287,7 @@ function setMode(m){
   setFloor('OUT',true);Gp.moved=false;
   if(Gp.fix&&Gp.fix.on&&Date.now()-Gp.fix.t<60000)centerOut(Gp.fix);
   else if(route&&route.nodes.some(i=>N[i].floor==='OUT'))fitRoute();
-  else centerOut({x:fl('OUT').w/2,y:fl('OUT').h/2},1e4);
+  else fit();
   render();Gp.check=true;gpsStart();
  }else{
   if(!(L.on&&routeHasOut()))gpsStop();
