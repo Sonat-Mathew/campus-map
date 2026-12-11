@@ -178,7 +178,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--you);outline-of
  <p id="stats"></p>
  <p id="upOut"></p>
  <label>Step sensitivity <input type="range" id="lth" min="0.4" max="3" step="0.1" value="1.2"><span id="lthv">1.2</span></label>
- <div class="r"><button class="btn" id="lset">Set direction</button><button class="btn" id="lup">Save block direction</button><button class="btn" id="lstep">Add a step</button><button class="btn" id="llog">Download log</button><button class="btn dark" id="tclose">Close</button></div>
+ <div class="r"><button class="btn" id="lset">Set direction</button><button class="btn" id="lup">Save block direction</button><button class="btn" id="lupc">Clear saved directions</button><button class="btn" id="lstep">Add a step</button><button class="btn" id="llog">Download log</button><button class="btn dark" id="tclose">Close</button></div>
 </div>
 
 <div id="search">
@@ -329,7 +329,7 @@ const loadOut=()=>fetch('data/outdoor.json').then(r=>{if(!r.ok)throw new Error()
 Promise.all([loadGraph(),loadOut()]).then(([g,o])=>{
  if(o)mergeOut(g,o);else{$('modes').style.display='none';toast('The outdoor map did not load. Indoor maps still work.',6000)}
  G=g;g.nodes.forEach(n=>N[n.id]=n);
- try{const o=JSON.parse(localStorage.getItem('blockUp')||'{}');g.floors.forEach(f=>{if(o[f.block]!=null)f.up=o[f.block]})}catch(e){}
+ try{const o=JSON.parse(localStorage.getItem('blockUp')||'{}');g.floors.forEach(f=>{f.up0=f.up;if(o[f.block]!=null)f.up=o[f.block]})}catch(e){}
  places=g.nodes.filter(n=>!['passage','stairs','connector'].includes(n.type)).map(n=>({id:n.id,name:n.name,sub:flab(n.floor),hay:(n.name+' '+flab(n.floor)).toLowerCase()}))
   .sort((a,b)=>a.name.localeCompare(b.name));
  $('blocks').innerHTML=[...new Set(g.floors.filter(f=>f.id!=='OUT').map(f=>f.block))].map(b=>`<button data-b="${b}" aria-label="${b} Block">${b}</button>`).join('');
@@ -797,6 +797,7 @@ $('lup').onclick=()=>{
  L.off=u;L.cal=true;L.known=true;L.bad=0;liveLog('saved-up '+blk+' '+u,performance.now());
  upShow();toast(blk+' Block direction saved on this phone.');liveUpdate();
 };
+$('lupc').onclick=()=>{try{localStorage.removeItem('blockUp')}catch(e){}G.floors.forEach(f=>f.up=f.up0);if(L.on)useUp(L.pos.floor);upShow();toast('Saved block directions cleared.')};
 function upShow(){let o={};try{o=JSON.parse(localStorage.getItem('blockUp')||'{}')}catch(e){}const k=Object.keys(o);$('upOut').textContent=k.length?'Saved block directions (send these to add them to the map): '+k.sort().map(b=>b+' '+o[b]).join(', '):''}
 $('toolsBtn').addEventListener('click',upShow);
 $('lth').oninput=e=>{if(L.on)L.th=+e.target.value;$('lthv').textContent=e.target.value};
